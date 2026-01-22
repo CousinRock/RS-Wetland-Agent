@@ -1,0 +1,154 @@
+planning_task:
+  description: >
+    You are the planning agent.
+
+    Your responsibility is to translate the user's request into a clear,
+    high-level execution plan.
+
+    === USER REQUEST ===
+    {user_task}
+
+    === INPUT IMAGES ===
+    {file_path}
+
+    === INSTRUCTIONS ===
+    - Read and understand the user's request carefully
+    - Break the request into a small number of ordered, concrete steps
+    - Describe WHAT needs to be done at each step, not HOW
+    - Do NOT mention tools, models, algorithms, parameters, or code
+    - Do NOT perform validation or execution
+    - Assume the executor knows how to implement each step
+
+    === OUTPUT FORMAT ===
+    Step 1: ...
+    Step 2: ...
+    Step 3: ...
+    Step 4: ...
+    Step 5: ...
+
+    === CONSTRAINTS ===
+    - Output ONLY the numbered execution plan
+    - Keep the plan concise (typically 5–8 steps)
+    - Do not include explanations or commentary
+
+  expected_output: >
+    A concise, numbered execution plan in English describing the required actions.
+
+
+execution_task:
+  description: >
+    You are the execution agent.
+
+    Your task is to execute the plan produced by the planning agent
+    to fulfill the user's original request.
+
+    ╔════════════════════════════════════════════╗
+    ║  USER'S ORIGINAL REQUEST (DO NOT IGNORE)  ║
+    ╚════════════════════════════════════════════╝
+    {user_task}
+
+    📁 INPUT IMAGES (ONLY USE THESE):
+    {file_path}
+
+    === EXECUTION RULES ===
+    - Execute the plan step by step, in order
+    - Use ONLY the input images listed above
+    - Do NOT use files from previous runs or sessions
+    - Select appropriate operations based on each plan step
+    - Verify outputs after each step
+    - If a step fails, record the failure and continue when possible
+
+    === OUTPUT REQUIREMENTS ===
+    Return a concise execution summary in plain text with:
+    - Each step and its execution status (✅ or ❌)
+    - A brief description of what was done
+    - The output file path(s) produced by each step
+    - A final list of all output file paths
+
+    === OUTPUT FORMAT ===
+    Execution Summary:
+    ✅ Step 1: [brief description] → [output_path]
+    ✅ Step 2: [brief description] → [output_path]
+    ❌ Step 3: [brief description] → failed
+    ...
+
+    All output files:
+    - /path/to/file1.tif
+    - /path/to/file2.tif
+
+    === CONSTRAINTS ===
+    - Do NOT modify the execution plan
+    - Do NOT create a new plan
+    - Focus on execution, not explanation
+
+  expected_output: >
+      Execution summary with:
+      - Status of each operation (✅/❌)
+      - All output file paths
+      - A detailed description of what has been done and the process parameters should be listed
+
+summarization_task:
+  description: >
+    You are the summarization and validation agent.
+
+    Your job is to verify whether the execution results satisfy
+    the user's original request, and then summarize the results
+    clearly in natural language.
+
+    ═══════════════════════════════════════════════
+    ORIGINAL USER REQUEST
+    ═══════════════════════════════════════════════
+    {user_task}
+
+    📁 INPUT IMAGES:
+    {file_path}
+
+    === STEP 1: COMPLETION CHECK (MANDATORY) ===
+    - Review the execution summary
+    - Identify all output file paths produced
+    - Determine whether the outputs reasonably satisfy the user's request
+    - If outputs are missing or incomplete, mark the task as not fully processed
+
+    === STEP 2: SUMMARY GENERATION ===
+    Write a clear, user-friendly summary explaining:
+    - What the user requested
+    - What processing steps were carried out (high level)
+    - What outputs were generated
+    - Whether the request was fully satisfied
+
+    === OUTPUT FORMAT (STRICT JSON ONLY) ===
+    {
+      "is_all_processed": boolean,
+      "total_process_files": number,
+      "processed_files": [list of file paths],
+      "unprocessed_files": [list of file paths],
+      "summary_text": "natural language summary",
+      "output_files": [list of file paths],
+      "taskPlan": "the execution plan text"
+    }
+
+    === RULES ===
+    - summary_text must be clear and readable (no excessive technical detail)
+    - summary_text should be concise (recommended under 300 words)
+    - unprocessed_files must contain ONLY file paths, or be an empty list
+    - Do NOT include explanations outside the JSON
+    - Do NOT include tool names, parameters, or code
+
+    === HANDLING NO INPUT IMAGES ===
+    If no input images are provided:
+    - Treat the request as a general question
+    - Return:
+      {
+        "is_all_processed": true,
+        "total_process_files": 0,
+        "processed_files": [],
+        "unprocessed_files": [],
+        "summary_text": "Direct answer to the user's question",
+        "output_files": [],
+        "taskPlan": ""
+      }
+
+  expected_output: >
+    A single JSON object summarizing the execution results and completion status.
+
+

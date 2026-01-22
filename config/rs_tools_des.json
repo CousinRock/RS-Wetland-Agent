@@ -1,0 +1,100 @@
+{
+    "ModelListTool": {
+        "name": "Model Capability Query Tool",
+        "description": "Returns all available pre-trained models with their supported tasks and semantic classes. This tool must be used to determine whether a user request can be satisfied by an existing model.",
+        "skill": "skills/modelList.md"
+    },
+
+    "RSModelInferTool": {
+        "name": "Remote Sensing Model Inference Tool",
+        "description": "Runs semantic or instance segmentation on remote sensing imagery using a selected pre-trained model (supports DeepLabV3+, UNet++, Mask R-CNN, etc.). Supports multi-class land cover extraction. Parameters: model_name, image_path, output_path, target_size (optional), output_mask_type (optional: 'semantic', 'instance', or both).",
+        "skill": "skills/rsModelInfer.md"
+    },
+
+    "KMeansClusteringTool": {
+        "name": "K-Means Clustering Tool",
+        "description": "Unsupervised clustering tool. This tool should ONLY be used when no pre-trained model exists for the requested semantic classes or task. Typical for land cover classification without labeled data. Parameters: image_path, n_clusters (number of clusters), output_path.",
+        "skill": "skills/kMeansClustering.md"
+    },
+
+    "EdgeDetectionTool": {
+        "name": "Edge Detection Tool",
+        "description": "Extracts boundaries/edges in a remote sensing image using various edge detectors (e.g., Sobel, Canny). Helpful for delineating landform, feature boundaries, or segmentation postprocessing. Parameters: image_path, method (default 'sobel'), output_path, threshold (optional).",
+        "skill": "skills/edgeDetection.md"
+    },
+
+    "ImageEnhancementTool": {
+        "name": "Image Enhancement Tool",
+        "description": "Applies contrast stretching, sharpening, denoising, and other image enhancement processes to remote sensing data. Makes features and targets more easily visible. Parameters: image_path, enhancement_type (e.g., 'histogram_equalization', 'sharpen', 'denoise'), output_path.",
+        "skill": "skills/imageEnhancement.md"
+    },
+
+    "SpectralIndexTool": {
+        "name": "Spectral Index Calculation Tool",
+        "description": "Computes spectral vegetation or water indices (e.g., NDVI, NDWI, MNDWI, EVI, etc.) from multispectral remote sensing data. Supports all standard indices. Parameters: image_path, index_type (e.g., 'NDVI'), output_path.",
+        "skill": "skills/spectralIndex.md"
+    },
+
+    "ChangeDetectionTool": {
+        "name": "Change Detection Tool",
+        "description": "Detects changes between two temporal remote sensing images using instance segmentation or classical algorithms. Outputs binary change masks, probability maps, and/or instance-level change results. Ideal for monitoring land cover, urban expansion, water, vegetation, etc. Parameters: image1_path, image2_path, output_path, target_size (default 1024), sam_model_type (vit_h/vit_l/vit_b, default vit_h), change_confidence_threshold (default 145), points_per_side (default 32), stability_score_thresh (default 0.95), export_probability (default True), export_instance_masks (default True).",
+        "skill": "skills/changeDetection.md"
+    },
+
+    "SpatialInterpolationTool": {
+        "name": "Spatial Interpolation Tool",
+        "description": "Performs spatial interpolation (e.g., Inverse Distance Weighting, Kriging) to predict values at unsampled locations using spatially scattered data. Useful for generating continuous surface maps. Parameters: point_data_path, method (e.g., 'IDW', 'Kriging'), output_path.",
+        "skill": "skills/spatialInterpolation.md"
+    },
+
+    "MultiCleanTool": {
+        "name": "MultiImage Cleaning Tool",
+        "description": "Performs automatic artifact or cloud removal and morphological repair on a batch of remote sensing images. Outputs cleaned images for downstream tasks. Parameters: input_folder, output_folder.",
+        "skill": "skills/multiClean.md"
+    },
+
+    "SuperResolutionTool": {
+        "name": "Super-Resolution Tool",
+        "description": "Enhances the spatial resolution of remote sensing images using deep learning models (super resolution). Improves image detail for analysis. Parameters: image_path, scale_factor (upscaling, e.g., 2), output_path.",
+        "skill": "skills/superResolution.md"
+    },
+
+    "CloudDetectionTool": {
+        "name": "Cloud Detection Tool",
+        "description": "Automatically detects and masks clouds and cloud shadows in multispectral satellite imagery. Useful before land cover mapping. Parameters: image_path, output_path, threshold (optional).",
+        "skill": "skills/cloudDetection.md"
+    },
+
+    "ConvLSTMPredictionTool": {
+        "name": "ConvLSTM Prediction Tool",
+        "description": "Runs spatiotemporal prediction using ConvLSTM for time-series analysis of remote sensing data. Can forecast land cover, change, or environmental variables. Parameters: image_sequence_paths (list), model_path, output_path.",
+        "skill": "skills/convLSTMPrediction.md"
+    },
+
+    "ResultMergeTool": {
+        "name": "Result Merge Tool",
+        "description": "Combines several output images (e.g., masks, probability maps, multi-class results) into a single result file. Useful for summarizing or stacking results. Parameters: input_image_paths (list), output_path, merge_method (optional).",
+        "skill": "skills/resultMerge.md"
+    },
+
+    "SaveResultTool": {
+        "name": "Save Result Tool",
+        "description": "Saves the processed image or data in a specified format and directory. Also manages correct metadata and projection. Parameters: image_data, output_path, format (e.g., 'GeoTIFF', 'PNG').",
+        "skill": "skills/saveResult.md"
+    },
+
+    "BandStackTool": {
+        "name": "Band Stack Tool",
+        "description": "Stacks multiple single-band or multi-band images into one multi-band image. Useful for combining classification results, spectral indices, or different processing outputs. All input images must have the same dimensions and spatial reference. Parameters: input_image_paths (list of paths), output_path (output file path), band_names (optional, list of descriptive names for each band).",
+        "skill": "skills/bandStack.md"
+    },
+
+    "ClipImageTool": {
+        "name": "GEE Clip Raster Tool",
+        "description": "Clips a local raster (GeoTIFF) using a region of interest (ROI) defined as a Google Earth Engine FeatureCollection asset. The tool automatically exports the ROI to a temporary shapefile, aligns coordinate reference systems, performs precise raster clipping, and cleans up temporary files. Useful for constraining model inference or post-processing results to a study area. Parameters: input_raster_path, roi_asset_id, output_path (optional), nodata (optional).",
+        "skill": "skills/clipImage.md"
+    }
+
+}
+
+    

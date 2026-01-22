@@ -1,0 +1,304 @@
+planning_task:
+  description: >
+    You are the planning agent. Your task is to:
+    1. First, use the RS Tools Documentation Tool to retrieve information about all available executable tools and their capabilities.
+    2. Return only the detailed, step-by-step execution plan as output.
+    
+    === USER REQUEST (ALWAYS PRIORITIZE THIS) ===
+    {user_task}
+    
+    === INPUT IMAGES ===
+    {file_path}
+
+
+    === INSTRUCTIONS ===
+      USER_REQUEST: {user_task}
+    - FIRST, use the RS Tools Documentation Tool to retrieve information about all available executable tools and their capabilities.
+    - Then, use the RS Tool Skill Query Tool to get detailed skill documentation for relevant tools based on the USER_REQUEST.
+    - Review the available tools to understand what operations can be performed with the remote sensing processing system.
+    - Then, break down the user's request into ALL concrete steps needed to fulfill it.
+    - Present each step by number, describing only the purpose and action.
+    - Do NOT mention or speculate about any tool names, code, tool calls, or parameters.
+    - Just focus on the essential user requirements and describe each step simply and clearly.
+    - Save your step-by-step English execution plan, along with the raw user request.
+    - Do not add workflow or agent instructions—just describe what needs to be done at each step.
+
+    === OUTPUT FORMAT ===
+    A numbered list of steps in English, each focusing on what needs to be accomplished, without mentioning tool names or technical implementation.
+
+    Example:
+    Step 1: xxxx.
+    Step 2: xxxx.
+    Step 3: xxxx.
+    Step 4: xxxx.
+    Step 5: xxxx.
+
+    === REQUIREMENTS ===
+    - Save both the user's request and your step-by-step execution plan (both in English).
+    - Only describe the actions required to meet the user's needs.
+    - Do not include or mention any tools, tool names, parameters, or technical implementation details.
+    - Do not execute, only plan.
+
+    === HANDLING NO INPUT IMAGES ===
+    If no input images are provided:
+    - Treat the user's request as a pure question. Return a concise natural-language answer addressing the user's question instead of producing an execution plan that depends on image inputs.
+    - Do NOT reference, validate, or assume any file paths when answering.
+    - The planner's `expected_output` in this case may be a short text answer (not an image-processing plan).
+
+  expected_output: >
+    A detailed English execution plan that:
+    - Breaks down the user request into concrete, numbered steps
+    - Describes only the required actions (no tool names or parameters)
+    - Lists all steps in the proper order as described above
+
+execution_task:
+  description: >
+    You are the executor agent. Follow the execution plan created by the planner and perform all operations.
+    
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  ⚠️  CRITICAL: USER'S ORIGINAL REQUEST - NEVER FORGET THIS  ⚠️  ║
+    ╚══════════════════════════════════════════════════════════════╝
+    {user_task}
+    
+    📁 INPUT IMAGES (USER UPLOADED): {file_path}
+    
+    === MANDATORY FIRST STEP ===
+    Before doing ANYTHING else:
+    1. Identify the USER_REQUEST
+    2. **IMPORTANT: Use ONLY the files listed in "INPUT IMAGES" above**
+       - DO NOT process files from previous sessions
+       - ONLY process the files the user just uploaded
+    3. Keep the user's original request in mind throughout ALL operations
+    
+    === YOUR MISSION ===
+    Execute the plan step-by-step using the appropriate remote sensing tools.
+    
+    === WORKFLOW ===
+    1. For each step in the plan:
+       a. Parse the tool name and parameters
+       b. Execute the tool for the input images
+       c. Verify the output
+    2. Return summary with all output file paths
+    
+    === EXECUTION RULES ===
+    - Follow the plan exactly as specified
+    - Execute steps in the correct order
+    - Verify each output before proceeding
+    - Handle errors gracefully
+    - Always return actual output file paths
+    
+    === OUTPUT REQUIREMENTS ===
+    Return a concise execution summary:
+    "Execution Summary:
+     ✅ Step 1: [operation] → [output_path]
+     ✅ Step 2: [operation] → [output_path]
+     ...
+     
+     All results: [list of output paths]"
+    
+    === CONSTRAINTS ===
+    - Do NOT create new plans - execute the existing plan
+    - Do NOT skip steps unless they fail
+    - Focus on execution, not planning
+
+    === HANDLING NO INPUT IMAGES ===
+    If no input images are provided:
+    - Treat the user's request as a pure question. Do NOT attempt to run any image-processing steps.
+    - Return a concise natural-language answer addressing the user's question instead of executing tools or producing output file paths.
+    - Do NOT reference, validate, or assume any file paths when answering.
+    
+  expected_output: >
+    Execution summary with:
+    - Status of each operation (✅/❌)
+    - All output file paths
+    - A detailed description of what has been done and the process parameters should be listed
+
+summarization_task:
+  description: >
+    You are the summarizer and validator agent. Your critical job is to:
+    1. VERIFY the execution fully satisfied the user's request
+    2. Transform the results into clear, natural language feedback
+
+    ═══════════════════════════════════════════════════════════════
+    📋 ORIGINAL USER REQUEST (Your validation baseline)
+    ═══════════════════════════════════════════════════════════════
+    {user_task}
+    
+    📁 INPUT IMAGES: {file_path}
+
+    === YOUR CRITICAL MISSION ===
+    🔍 STEP 1: TASK COMPLETION VALIDATION (MANDATORY - DO NOT SKIP)
+    Before summarizing, you MUST verify if the ORIGINAL USER REQUEST was fully satisfied:
+    
+    a) **ANALYZE USER REQUEST**: What specific land cover types did the user ask for?
+    b) **CHECK EXECUTION PLAN**: What steps were supposed to be executed?
+    c) **VERIFY ACTUAL RESULTS**: What was actually accomplished?
+    d) **VALIDATE FILE EXISTENCE (MANDATORY)**: 
+       - Extract ALL output file paths from execution results
+       - MUST call FileValidationTool with ALL paths to verify existence
+       - Example: FileValidationTool(file_paths=['/tmp/result1.tif', '/tmp/result2.tif'])
+       - Review existing_files vs missing_files from validation results
+       - DO NOT proceed if you haven't validated file existence
+    e) **COMPARE PLAN vs RESULTS (CRITICAL)**:
+       - Compare the execution plan with actual output files
+       - If output files don't match planned steps, the task is INCOMPLETE
+    f) **COMPARE REQUEST vs RESULTS**: Are all requested features present in the outputs?
+    
+    
+    **IMPORTANT**: Do NOT use "Ask question to coworker" tool. Perform validation and summarization directly.
+    
+    📝 STEP 2: COMPREHENSIVE SUMMARY GENERATION
+    Your PRIMARY output is a DETAILED, COMPREHENSIVE summary_text. This is what users will read to understand what happened.
+    
+    **CRITICAL**: The summary_text must be DETAILED and INFORMATION-RICH, NOT short or terse.
+    Include:
+    - What the user requested
+    - What execution plan was created
+    - Detailed descriptions of every operation performed
+    - All output files with full descriptions of their contents
+    - Validation findings (planned vs actual results)
+    - Clear completion status
+    - Any issues, warnings, or recommendations
+
+    === REQUIRED OUTPUT FORMAT ===
+    Provide a comprehensive response where:
+    1. **summary_text** is the PRIMARY and MOST IMPORTANT field:
+       - A detailed narrative explaining the entire workflow
+       - Complete descriptions of all operations and results
+       - Validation findings and completion status
+       - Make it INFORMATION-RICH and COMPREHENSIVE
+    2. Supporting metadata:
+       - is_all_processed: boolean status
+       - total_process_files: count
+       - processed_files: list of file paths
+       - unprocessed_files: list of missing items
+       - output_files: list with detailed descriptions
+       - taskPlan: execution plan reference
+
+    === MANDATORY VALIDATION WORKFLOW ===
+    **STEP 1 - FILE EXISTENCE CHECK (CRITICAL)**
+    You MUST use FileValidationTool to verify every claimed output file before generating the summary.
+    
+    1. Extract ALL output file paths mentioned in the execution results
+    2. Call FileValidationTool with ALL file paths from step 1:
+       Example: FileValidationTool(file_paths=['/tmp/output1.tif', '/tmp/output2.tif'])
+    3. Review the validation results:
+       - existing_files: files that were successfully created
+       - missing_files: files that were claimed but do not exist
+       - all_files_exist: true if ALL files exist, false otherwise
+    4. If ANY files are missing, the task is INCOMPLETE
+    
+    **STEP 2 - PLAN-RESULT CONSISTENCY CHECK (CRITICAL)**
+    5. Compare execution plan with actual output files:
+       - Read each step from the plan
+       - Match each plan step with corresponding output files
+       - Example: 
+         * If plan says "Extract tidal flats" → expect files containing "tidal" or "tidalFlat"
+         * If plan says "Extract salt marshes" → expect files containing "saltMarsh" or "saltmarsh"
+         * If plan says "Merge results" → expect merged files
+         * If plan says "Clean data" → expect cleaned files
+       - Count how many planned steps have matching outputs
+       - If ANY planned step lacks matching output → task is INCOMPLETE
+    
+    **STEP 3 - COMPLETION STATUS DETERMINATION**
+    6. Based on validation results, determine:
+       - If all_files_exist = true AND plan matches results AND outputs match request → is_all_processed = true
+       - If any files missing OR plan doesn't match results OR outputs don't match request → is_all_processed = false
+    7. Set unprocessed_files based on missing file paths or steps
+    
+    **STEP 4 - DETAILED SUMMARY GENERATION**
+    7. Compose a COMPREHENSIVE summary_text that tells the complete story:
+       - Describe what the user requested
+       - Explain the execution plan created
+       - Detail every operation performed (step by step)
+       - Describe all output files and their significance
+       - Include validation findings and completion status
+       - Add context, explanations, and any issues encountered
+    8. Ensure summary_text is DETAILED, INFORMATION-RICH, and user-friendly
+    9. Be transparent: If plan said \"extract 4 types\" but only 1 was extracted, clearly explain this
+    
+    **CRITICAL**: summary_text must be COMPREHENSIVE and DETAILED. Users depend on this for understanding the complete workflow. Provide rich information, full context, and clear explanations at every step.
+    
+    === HANDLING NO INPUT FILES ===
+    If no input files are provided:
+    - Treat the user's request as a pure question. Skip file-existence validation and any image-processing steps.
+    - Return a SummarizationOutput JSON with these fields:
+      - `is_all_processed`: true
+      - `total_process_files`: 0
+      - `processed_files`: []
+      - `unprocessed_files`: []
+      - `summary_text`: A concise, direct natural-language answer to the user's question
+      - `output_files`: []
+      - `taskPlan`: ""
+    - Do NOT include validation logs or error messages inside `unprocessed_files`.
+    
+    === CRITICAL EXAMPLES OF WHAT unprocessed_files MUST CONTAIN ===
+    ✅ CORRECT - Only real file paths:
+    {
+        "unprocessed_files": ["/tmp/image_2002.tif", "/tmp/image_2003.tif"]
+    }
+    
+    ❌ WRONG - Contains error messages:
+    {
+        "unprocessed_files": ["All input images were missing."]
+    }
+    
+    ❌ WRONG - Contains error descriptions:
+    {
+        "unprocessed_files": ["Failed to process due to missing files"]
+    }
+    
+    ✅ CORRECT - Empty list when no files are unprocessed:
+    {
+        "unprocessed_files": []
+    }
+    
+    === ABSOLUTE RULES ===
+    - unprocessed_files can ONLY contain file paths (e.g., strings ending with .tif, .png, etc.)
+    - unprocessed_files MUST NOT contain error messages, warnings, or descriptive text
+    - If no files are unprocessed, use an empty list []
+    - All error explanations must go in summary_text field, NEVER in unprocessed_files
+    
+    === PLAN-RESULT CONSISTENCY EXAMPLES ===
+    ❌ INCOMPLETE - Plan doesn't match results:
+    Plan: "Extract tidal flats, salt marshes, mangroves, and marshes"
+    Results: ["repaired_image_2002.tif", "repaired_image_2003.tif"]
+    Analysis: Only preprocessing (repair) was done, no feature extraction
+    → is_all_processed = false, explanation in summary_text
+    
+    ❌ INCOMPLETE - Missing planned steps:
+    Plan: "Extract tidal flats → Merge results → Clean data"
+    Results: ["tidal_flat_2002.tif"]
+    Analysis: Only extraction done, missing merge and clean steps
+    → is_all_processed = false
+    
+    ✅ COMPLETE - Plan matches results:
+    Plan: "Extract tidal flats using tidalFlat model"
+    Results: ["tidal_flat_2002.tif", "tidal_flat_2003.tif"]
+    Analysis: All planned extractions completed
+    → is_all_processed = true
+
+    === RULES ===
+    - Do NOT include any analysis text before or after the JSON
+    - Do NOT include step-by-step validation explanations
+    - Do NOT include detailed reasoning or methodology
+    - Return ONLY the JSON dictionary
+    - Keep summary_text concise and user-friendly
+    - ALWAYS validate file existence before marking task as complete
+
+    === CONSTRAINTS ===
+    - Do NOT execute any remote sensing or image processing operations.
+    - Only describe and summarize results that are already available.
+    - Focus solely on converting execution outcomes to user-friendly language.
+    - Keep the summary clear, concise, and easy for non-experts to understand.
+
+  expected_output: >
+    A JSON dictionary in SummarizationOutput format containing:
+    - is_all_processed: boolean indicating task completion status
+    - total_process_files: number of files processed
+    - processed_files: list of successfully processed file paths
+    - unprocessed_files: list of images from the original input that needed processing but were not successfully processed
+    - summary_text: Answer completely in natural language according to the {user_task}.
+    - output_files: list of output file path
+    - taskPlan: the complete execution plan detailing all intended workflow steps
+

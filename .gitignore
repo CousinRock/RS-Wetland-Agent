@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Ignore model checkpoint files
+src/models/*.pth
+src/models/*.ckpt
+test/model/
+*.safetensor
+test/model/LDSRS2-SEN2SR/*.safetensor

@@ -1,0 +1,42 @@
+{
+  "mangroveInstance": {
+    "path": "models/mangroveInstance.pth",
+    "task": "instance segmentation",
+    "architecture":"",
+    "encoder_name":"",
+    "classes": ["mangrove"],
+    "description": "Mask R-CNN trained on Sentinel-2 MSI imagery for mangrove extraction."
+  },
+  "mangroveDeeplabv3plus": {
+    "path": "models/mangrove_deeplabv3plus.pth",
+    "task": "semantic segmentation",
+    "architecture":"deeplabv3plus",
+    "encoder_name":"resnet50",
+    "classes": ["mangrove"],
+    "description": "deeplabv3plus trained on Sentinel-2 MSI imagery for mangrove extraction."
+  },
+  "tidalFlat": {
+    "path": "models/tidalFlat.pth",
+    "task": "semantic segmentation",
+    "architecture":"unetplusplus",
+    "encoder_name":"resnet50",
+    "classes": ["tidalFlat"],
+    "description": "unet++ trained on Landsat imagery for tidal flat extraction."
+  },
+  "saltMarsh": {
+    "path": "models/saltMarsh.pth",
+    "task": "semantic segmentation",
+    "architecture":"unetplusplus",
+    "encoder_name":"resnet50",
+    "classes": ["saltMarsh"],
+    "description": "unet++ trained on Landsat imagery for salt marsh extraction."
+  },
+  "marsh": {
+    "path": "models/marsh.pth",
+    "task": "semantic segmentation",
+    "architecture":"unetplusplus",
+    "encoder_name":"resnet50",
+    "classes": ["marsh"],
+    "description": "unet++ trained on Landsat imagery for marsh extraction."
+  }
+}

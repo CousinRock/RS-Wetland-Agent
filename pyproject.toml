@@ -1,0 +1,37 @@
+[project]
+name = "rsllm-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai>=1.5.0",
+    "geoai-py>=0.18.1",
+    "rasterio>=1.3.0",
+    "pillow>=8.0.0",
+    "scikit-learn>=1.0.0",
+    "numpy>=1.21.0",
+    "opencv-python>=4.5.0",
+    "scipy>=1.7.0",
+    "shapely>=1.7.0",
+    "segment-geospatial>=0.13.0",
+    "groundingdino-py>=0.4.0",
+    "segment-anything-fast>=0.1.2",
+    "crewai-tools>=0.75.0",
+    "pykrige>=1.7.2",
+    "multiclean>=0.2.0",
+    "flask[async]>=3.0.0",
+    "flask-cors>=4.0.0",
+    "langgraph>=1.0.1",
+    "omnicloudmask>=1.6.0",
+    "omegaconf>=2.3.0",
+    "cubo>=0.0.6",
+    "opensr-model>=1.0.8",
+    "lightrag-hku>=1.4.9.8",
+    "ollama>=0.6.1",
+    "ragas>=0.4.1",
+    "langchain-ollama>=1.0.1",
+    "weave>=0.52.22",
+    "ee>=0.2",
+    "geemap>=0.36.6"
+]
