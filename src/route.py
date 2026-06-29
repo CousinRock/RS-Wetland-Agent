@@ -130,6 +130,7 @@ def chat():
                         # 如果是字典且包含file_path字段，提取路径
                         file_paths.append(item['file_path'])
             # 列表转文本：每个文件占一行，开头加“- ”符号更清晰
+            print('file_paths:',file_paths)
             output_files_text = "\n- ".join(file_paths)
             # 给文件列表加标题（可选，提升可读性）
             output_files_text = f"\n\noutput_path：\n- {output_files_text}" if output_files_text else ""
@@ -163,7 +164,7 @@ def chat():
             # found_paths.extend(file_matches)
 
             # 3. 检查路径并处理
-            for potential_path in output_files_list:
+            for potential_path in file_paths:
                 full_path = potential_path
                 print(f"检查生成的路径: {full_path}")
                 if os.path.exists(full_path) and os.path.isfile(full_path):

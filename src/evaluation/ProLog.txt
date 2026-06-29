@@ -1,0 +1,48 @@
+2026-06-29 21:55:35: task_name="planning_task", task="You are the planning agent. Your task is to: 1. First, use the RS Tools Documentation Tool to retrieve information about all available executable tools and their capabilities. 2. Return only the detailed, step-by-step execution plan as output.
+=== USER REQUEST (ALWAYS PRIORITIZE THIS) === **Refined Task Plan:**
+
+1.  **Output**
+    - Extracted salt marsh features from the input image.
+
+2.  **Overall Objective**
+    - Extract salt marsh areas from the provided input image.
+
+3.  **Execution Logic**
+    - **Step 1: Extract Salt Marsh from Input Image**
+        - **Description of action:** Process the input image to identify and extract salt marsh features.
+        - **Output result:** A geospatial layer or raster representing the extracted salt marsh areas.
+        - **Log/update requirement:** None specified.
+
+4.  **Completion Check**
+    - Verify that the salt marsh extraction process has been completed on the input image.
+
+5.  **Finalization**
+    - Provide the extracted salt marsh result as the final output.
+=== INPUT IMAGES === ['/tmp/CM_2002_2004_aadc9518.tif']
+
+=== INSTRUCTIONS ===
+  USER_REQUEST: **Refined Task Plan:**
+
+1.  **Output**
+    - Extracted salt marsh features from the input image.
+
+2.  **Overall Objective**
+    - Extract salt marsh areas from the provided input image.
+
+3.  **Execution Logic**
+    - **Step 1: Extract Salt Marsh from Input Image**
+        - **Description of action:** Process the input image to identify and extract salt marsh features.
+        - **Output result:** A geospatial layer or raster representing the extracted salt marsh areas.
+        - **Log/update requirement:** None specified.
+
+4.  **Completion Check**
+    - Verify that the salt marsh extraction process has been completed on the input image.
+
+5.  **Finalization**
+    - Provide the extracted salt marsh result as the final output.
+- FIRST, use the RS Tools Documentation Tool to retrieve information about all available executable tools and their capabilities. - Then, use the RS Tool Skill Query Tool to get detailed skill documentation for relevant tools based on the USER_REQUEST. - Review the available tools to understand what operations can be performed with the remote sensing processing system. - Then, break down the user's request into ALL concrete steps needed to fulfill it. - Present each step by number, describing only the purpose and action. - Do NOT mention or speculate about any tool names, code, tool calls, or parameters. - Just focus on the essential user requirements and describe each step simply and clearly. - Save your step-by-step English execution plan, along with the raw user request. - Do not add workflow or agent instructions—just describe what needs to be done at each step.
+=== OUTPUT FORMAT === A numbered list of steps in English, each focusing on what needs to be accomplished, without mentioning tool names or technical implementation.
+Example: Step 1: xxxx. Step 2: xxxx. Step 3: xxxx. Step 4: xxxx. Step 5: xxxx.
+=== REQUIREMENTS === - Save both the user's request and your step-by-step execution plan (both in English). - Only describe the actions required to meet the user's needs. - Do not include or mention any tools, tool names, parameters, or technical implementation details. - Do not execute, only plan.
+=== HANDLING NO INPUT IMAGES === If no input images are provided: - Treat the user's request as a pure question. Return a concise natural-language answer addressing the user's question instead of producing an execution plan that depends on image inputs. - Do NOT reference, validate, or assume any file paths when answering. - The planner's `expected_output` in this case may be a short text answer (not an image-processing plan).
+", agent="Workflow Orchestration Manager", status="started"

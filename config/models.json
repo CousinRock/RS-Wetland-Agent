@@ -29,7 +29,7 @@
     "architecture":"unetplusplus",
     "encoder_name":"resnet50",
     "classes": ["saltMarsh"],
-    "description": "unet++ trained on Landsat imagery for salt marsh extraction."
+    "description": "upernet trained on Landsat imagery for salt marsh extraction."
   },
   "marsh": {
     "path": "models/marsh.pth",

@@ -223,8 +223,8 @@ Now, format the user's task following the structure above, ensuring you include 
 """
 
         prompt_llm = LLM(
-            base_url=OPENAI_API_BASE,
-            api_key=OPENAI_API_KEY,
+            base_url=DEEPSEEK_API_BASE,
+            api_key=DEEPSEEK_API_KEY,
             model=PROMPT_MODEL,
             temperature=0.1,
             timeout=120,
@@ -269,8 +269,8 @@ class RSCrew:
     def __init__(self):  
         # Initialize LLM
         self.llm = LLM(
-            base_url=OPENAI_API_BASE,
-            api_key=OPENAI_API_KEY,
+            base_url=DEEPSEEK_API_BASE,
+            api_key=DEEPSEEK_API_KEY,
             model=MANAGER_MODEL,
             temperature=0.1,
             timeout=300,
@@ -278,8 +278,8 @@ class RSCrew:
         )
 
         self.llm2 = LLM(
-            # base_url=OPENAI_API_BASE,
-            # api_key=OPENAI_API_KEY,
+            base_url=OPENAI_API_BASE,
+            api_key=OPENAI_API_KEY,
             model=AGENT_MODEL,
             temperature=0.1,
             timeout=120,
